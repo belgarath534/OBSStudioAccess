@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- YouTube live chat read aloud. It turns on by itself when you go live.
+- OBS keys for chat: Y on or off, T repeat the last message, J and K older and newer messages, F every message or only important ones.
+- Direct shortcuts: NVDA+Alt+Shift+Y and NVDA+Alt+Shift+T.
+
 ## 1.3.0
 
 - Mic check: a warning when your mic is muted, silent, very quiet or too loud while you record or stream.

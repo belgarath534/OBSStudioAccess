@@ -10,7 +10,8 @@ class Conf(dict):
     def __init__(self): super().__init__(); self.spec = {}
 conf = Conf(); conf["obsAccess"] = {"stickyLayer": False, "useObsConfig": True, "port": 4455,
     "password": "", "micName": "", "desktopName": "", "micCheck": True, "silentSeconds": 30,
-    "streamAlerts": True, "privacyScene": "", "privacyDesktop": False}
+    "streamAlerts": True, "privacyScene": "", "privacyDesktop": False,
+    "chatKey": "", "chatChannel": "", "chatAuto": True, "chatImportant": False}
 class ExtPoint:
     def __init__(self): self.handlers = []
     def register(self, h): self.handlers.append(h)

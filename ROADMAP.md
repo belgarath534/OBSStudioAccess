@@ -2,7 +2,7 @@
 
 Ideas for OBS Studio Access. The original list was lost, so this is a rebuilt one.
 
-Numbers 1 to 4, and volume and mute for every audio source, are in 1.3.0. Next up: YouTube chat read aloud (number 10).
+Numbers 1 to 4, and volume and mute for every audio source, are in 1.3.0. YouTube chat is in 1.4.0; Twitch chat is not done.
 
 Compared with OBS Access Plus 1.0.2 (by Muhammad Furqan), from its README, December 2026.
 

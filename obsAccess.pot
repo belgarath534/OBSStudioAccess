@@ -2,345 +2,454 @@
 # This file is covered by the GNU General Public License, version 2.
 msgid ""
 msgstr ""
-"Project-Id-Version: obsAccess 1.3.0\n"
+"Project-Id-Version: obsAccess 1.4.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: addon/globalPlugins/obsAccess/__init__.py:152
-msgid "OBS keys. R: start or stop recording. P: pause or resume recording. S: start or stop streaming, press twice to confirm. M: mute or unmute mic. D: mute or unmute desktop audio. I: status. Left and right arrows: switch scene. Numbers 1 to 9: go to that scene. Up and down arrows: move through sources in the scene. Space or Enter: show or hide that source. Tab and Shift Tab: move through audio sources. Page Up and Page Down: volume of that audio source, with Shift for bigger steps. U: mute or unmute that audio source. G: good to go check before you start. X: privacy, mutes your mic and goes to your safe scene. Press X twice to come back. B: save replay. C: connection check. Escape: leave OBS keys. Shortcuts without OBS keys: NVDA plus Alt plus Shift plus R, P, S, M, D, I, B, G or X do the same things."
+#: addon/globalPlugins/obsAccess/__init__.py:165
+msgid "OBS keys. R: start or stop recording. P: pause or resume recording. S: start or stop streaming, press twice to confirm. M: mute or unmute mic. D: mute or unmute desktop audio. I: status. Left and right arrows: switch scene. Numbers 1 to 9: go to that scene. Up and down arrows: move through sources in the scene. Space or Enter: show or hide that source. Tab and Shift Tab: move through audio sources. Page Up and Page Down: volume of that audio source, with Shift for bigger steps. U: mute or unmute that audio source. G: good to go check before you start. X: privacy, mutes your mic and goes to your safe scene. Press X twice to come back. Y: YouTube chat on or off. T: repeat the last chat message. J and K: older and newer chat messages. F: every chat message or only important ones. B: save replay. C: connection check. Escape: leave OBS keys. Shortcuts without OBS keys: NVDA plus Alt plus Shift plus R, P, S, M, D, I, B, G, X, Y or T do the same things."
 msgstr ""
 
 #. Translators: title of the add-on's category in NVDA settings.
-#: addon/globalPlugins/obsAccess/__init__.py:226
+#: addon/globalPlugins/obsAccess/__init__.py:246
 msgid "OBS Studio Access"
 msgstr ""
 
 #. Translators: category of the add-on's commands in NVDA's Input gestures dialog.
-#: addon/globalPlugins/obsAccess/__init__.py:342
+#: addon/globalPlugins/obsAccess/__init__.py:387
 msgid "OBS Studio"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:143
+#: addon/globalPlugins/obsAccess/__init__.py:156
 msgid "volume all the way down"
 msgstr ""
 
 #. Translators: a volume below zero. "minus" is a word because NVDA can skip the minus sign.
-#: addon/globalPlugins/obsAccess/__init__.py:148
+#: addon/globalPlugins/obsAccess/__init__.py:161
 #, python-brace-format
 msgid "{n} decibel"
 msgid_plural "{n} decibels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:175
+#: addon/globalPlugins/obsAccess/__init__.py:190
 msgid "Recording started"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:176
+#: addon/globalPlugins/obsAccess/__init__.py:191
 msgid "Recording paused"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:177
+#: addon/globalPlugins/obsAccess/__init__.py:192
 msgid "Recording resumed"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:183
+#: addon/globalPlugins/obsAccess/__init__.py:198
 msgid "Stream is live"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:184
+#: addon/globalPlugins/obsAccess/__init__.py:199
 msgid "Stream ended"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:185
+#: addon/globalPlugins/obsAccess/__init__.py:200
 msgid "Stream connection lost, reconnecting"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:186
+#: addon/globalPlugins/obsAccess/__init__.py:201
 msgid "Stream reconnected"
 msgstr ""
 
 #. Translators: label of the port field in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:247
+#: addon/globalPlugins/obsAccess/__init__.py:267
 msgid "WebSocket &port:"
 msgstr ""
 
 #. Translators: label of the password field in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:251
+#: addon/globalPlugins/obsAccess/__init__.py:271
 msgid "WebSocket pass&word:"
 msgstr ""
 
 #. Translators: label of a choice in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:259
+#: addon/globalPlugins/obsAccess/__init__.py:279
 msgid "&Microphone that M mutes:"
 msgstr ""
 
 #. Translators: label of a choice in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:263
+#: addon/globalPlugins/obsAccess/__init__.py:283
 msgid "&Desktop audio that D mutes:"
 msgstr ""
 
 #. Translators: label of a choice in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:268
+#: addon/globalPlugins/obsAccess/__init__.py:288
 msgid "Safe &scene for the privacy key:"
 msgstr ""
 
 #. Translators: the first option in the safe scene choice.
-#: addon/globalPlugins/obsAccess/__init__.py:270
+#: addon/globalPlugins/obsAccess/__init__.py:290
 msgid "None, only mute"
 msgstr ""
 
 #. Translators: label of a number field in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:285
+#: addon/globalPlugins/obsAccess/__init__.py:305
 msgid "Warn when the mic is silent for this many s&econds:"
 msgstr ""
 
+#. Translators: label of a field in the add-on settings.
+#: addon/globalPlugins/obsAccess/__init__.py:316
+msgid "&YouTube channel handle, or a link to your stream:"
+msgstr ""
+
+#. Translators: label of a field in the add-on settings.
+#: addon/globalPlugins/obsAccess/__init__.py:321
+msgid "&Google API key for YouTube chat:"
+msgstr ""
+
 #. Translators: the first option in the microphone and desktop audio choices.
-#: addon/globalPlugins/obsAccess/__init__.py:302
+#: addon/globalPlugins/obsAccess/__init__.py:343
 msgid "Automatic"
 msgstr ""
 
 #. Translators: description of a command in Input gestures.
-#: addon/globalPlugins/obsAccess/__init__.py:510
+#: addon/globalPlugins/obsAccess/__init__.py:559
 msgid "Turn OBS keys on or off. Then press a letter, for example R to record. Press H for the list."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:531 addon/globalPlugins/obsAccess/__init__.py:493 addon/globalPlugins/obsAccess/__init__.py:516
+#: addon/globalPlugins/obsAccess/__init__.py:580 addon/globalPlugins/obsAccess/__init__.py:542 addon/globalPlugins/obsAccess/__init__.py:565
 msgid "OBS keys off"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:536
+#: addon/globalPlugins/obsAccess/__init__.py:585
 msgid "OBS is not connected. Open OBS Studio first."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:579
+#: addon/globalPlugins/obsAccess/__init__.py:628
 msgid "OBS connected"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:595
+#: addon/globalPlugins/obsAccess/__init__.py:646
 msgid "OBS disconnected"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:828
+#: addon/globalPlugins/obsAccess/__init__.py:881
 msgid "Checking. Talk into your mic for a few seconds."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:815
+#: addon/globalPlugins/obsAccess/__init__.py:868
 msgid "OBS: good to go check of mic, scene and disk space before you start"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:905
+#: addon/globalPlugins/obsAccess/__init__.py:958
 msgid "Good to go"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:911
+#: addon/globalPlugins/obsAccess/__init__.py:964
 msgid "OBS: privacy, mute the mic and go to your safe scene (press twice to come back)"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1088
+#: addon/globalPlugins/obsAccess/__init__.py:1124
+msgid "YouTube chat on"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1125
+msgid "YouTube chat is back"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1126
+msgid "YouTube chat connection lost, trying again"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1127
+msgid "YouTube chat ended"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1128
+msgid "Chat is turned off for this stream on YouTube"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1129
+msgid "Could not find your live stream on YouTube. If it is unlisted, put its link in the settings."
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1130
+msgid "YouTube does not know that channel. Check the handle in the settings."
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1131
+msgid "YouTube did not accept the API key. Check it in the settings."
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1132
+msgid "YouTube Data API is not turned on for your API key"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1133
+msgid "YouTube chat has used up its limit for today. It works again after midnight Pacific time."
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1134
+msgid "Could not reach YouTube"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1181
+msgid "YouTube chat: turn on or off"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1204
+msgid "YouTube chat: repeat the last message"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1209
+msgid "YouTube chat: older message"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1213
+msgid "YouTube chat: newer message"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1217
+msgid "YouTube chat: switch between every message and only important ones"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1278
 msgid "OBS: next audio source"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1092
+#: addon/globalPlugins/obsAccess/__init__.py:1282
 msgid "OBS: previous audio source"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1096
+#: addon/globalPlugins/obsAccess/__init__.py:1286
 msgid "OBS: mute or unmute the audio source you picked"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1142
+#: addon/globalPlugins/obsAccess/__init__.py:1332
 msgid "OBS: turn up the audio source you picked"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1146
+#: addon/globalPlugins/obsAccess/__init__.py:1336
 msgid "OBS: turn down the audio source you picked"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1150
+#: addon/globalPlugins/obsAccess/__init__.py:1340
 msgid "OBS: turn up the audio source you picked by 5 decibels"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1154
+#: addon/globalPlugins/obsAccess/__init__.py:1344
 msgid "OBS: turn down the audio source you picked by 5 decibels"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1160
+#: addon/globalPlugins/obsAccess/__init__.py:1350
 msgid "OBS: start or stop recording"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1166
+#: addon/globalPlugins/obsAccess/__init__.py:1356
 msgid "OBS: pause or resume recording"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1172
+#: addon/globalPlugins/obsAccess/__init__.py:1362
 msgid "OBS: start or stop streaming (press twice to confirm)"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1231
+#: addon/globalPlugins/obsAccess/__init__.py:1421
 msgid "OBS: mute or unmute the microphone"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1237
+#: addon/globalPlugins/obsAccess/__init__.py:1427
 msgid "OBS: mute or unmute desktop audio"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1243
+#: addon/globalPlugins/obsAccess/__init__.py:1433
 msgid "OBS: save replay buffer"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1249
+#: addon/globalPlugins/obsAccess/__init__.py:1439
 msgid "OBS: say recording, stream, scene and mic status"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1302
+#: addon/globalPlugins/obsAccess/__init__.py:1492
 msgid "OBS: say if the add-on is connected to OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1316
+#: addon/globalPlugins/obsAccess/__init__.py:1506
 msgid "OBS: list the OBS keys"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1344
+#: addon/globalPlugins/obsAccess/__init__.py:1534
 msgid "OBS: next scene"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1348
+#: addon/globalPlugins/obsAccess/__init__.py:1538
 msgid "OBS: previous scene"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1403
+#: addon/globalPlugins/obsAccess/__init__.py:1593
 msgid "OBS: next source in the current scene"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1407
+#: addon/globalPlugins/obsAccess/__init__.py:1597
 msgid "OBS: previous source in the current scene"
 msgstr ""
 
 #. Translators: a volume below zero. "minus" is a word because NVDA can skip the minus sign.
-#: addon/globalPlugins/obsAccess/__init__.py:147
+#: addon/globalPlugins/obsAccess/__init__.py:160
 #, python-brace-format
 msgid "minus {n} decibel"
 msgid_plural "minus {n} decibels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:521
+#: addon/globalPlugins/obsAccess/__init__.py:570
 msgid "OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:523
+#: addon/globalPlugins/obsAccess/__init__.py:572
 msgid "OBS keys on, but OBS is not connected"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:547
+#: addon/globalPlugins/obsAccess/__init__.py:596
 msgid "OBS is not connected"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:764
+#: addon/globalPlugins/obsAccess/__init__.py:817
 msgid "Mic is back"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:768
+#: addon/globalPlugins/obsAccess/__init__.py:821
 msgid "Warning, no sound from your mic"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:823
+#: addon/globalPlugins/obsAccess/__init__.py:876
 msgid "Still checking"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:856
+#: addon/globalPlugins/obsAccess/__init__.py:909
 msgid "OBS did not answer. Try the check again."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:861 addon/globalPlugins/obsAccess/__init__.py:1235 addon/globalPlugins/obsAccess/__init__.py:986
+#: addon/globalPlugins/obsAccess/__init__.py:914 addon/globalPlugins/obsAccess/__init__.py:1425 addon/globalPlugins/obsAccess/__init__.py:1039
 msgid "No microphone found in OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:877
+#: addon/globalPlugins/obsAccess/__init__.py:930
 msgid "Could not check the scene"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:890
+#: addon/globalPlugins/obsAccess/__init__.py:943
 msgid "Could not check disk space"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:896
+#: addon/globalPlugins/obsAccess/__init__.py:949
 msgid "Stream connection is lost"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:898
+#: addon/globalPlugins/obsAccess/__init__.py:951
 msgid "Privacy is on"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:923
+#: addon/globalPlugins/obsAccess/__init__.py:976
 msgid "Privacy is turning on"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:929
+#: addon/globalPlugins/obsAccess/__init__.py:982
 msgid "Privacy is on. Press again to come back."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:975
+#: addon/globalPlugins/obsAccess/__init__.py:1028
 msgid "No safe scene picked, your scene is still showing"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1025
+#: addon/globalPlugins/obsAccess/__init__.py:1078
 msgid "Privacy off"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1082
+#: addon/globalPlugins/obsAccess/__init__.py:1170
+#, python-brace-format
+msgid "Super Chat, {amount} from {name}: {text}"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1170
+#, python-brace-format
+msgid "Super Chat, {amount} from {name}"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1172
+#, python-brace-format
+msgid "Super Sticker, {amount} from {name}: {text}"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1186
+msgid "YouTube chat off"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1194
+msgid "No chat messages"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1198
+msgid "Oldest message"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1224
+msgid "Only questions, Super Chats, members and moderators"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1226
+msgid "Every chat message"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1272
 #, python-brace-format
 msgid "{name}, muted, {volume}, {pos} of {total}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1084
+#: addon/globalPlugins/obsAccess/__init__.py:1274
 #, python-brace-format
 msgid "{name}, on, {volume}, {pos} of {total}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1193
+#: addon/globalPlugins/obsAccess/__init__.py:1383
 msgid "OBS could not start the stream. Check your stream key in OBS settings."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1241
+#: addon/globalPlugins/obsAccess/__init__.py:1431
 msgid "No desktop audio found in OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1306
+#: addon/globalPlugins/obsAccess/__init__.py:1496
 msgid "Connected to OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1393
+#: addon/globalPlugins/obsAccess/__init__.py:1583
 #, python-brace-format
 msgid "{name}, visible, {pos} of {total}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1395
+#: addon/globalPlugins/obsAccess/__init__.py:1585
 #, python-brace-format
 msgid "{name}, hidden, {pos} of {total}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1415
+#: addon/globalPlugins/obsAccess/__init__.py:1605
 msgid "Use up and down arrows to pick a source first"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:133
+#: addon/globalPlugins/obsAccess/__init__.py:146
 #, python-brace-format
 msgid "{n} hour"
 msgid_plural "{n} hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:135
+#: addon/globalPlugins/obsAccess/__init__.py:148
 #, python-brace-format
 msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:137
+#: addon/globalPlugins/obsAccess/__init__.py:150
 #, python-brace-format
 msgid "{n} second"
 msgid_plural "{n} seconds"
@@ -348,333 +457,377 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: checkbox in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:234
+#: addon/globalPlugins/obsAccess/__init__.py:254
 msgid "&Keep OBS keys on until I press Escape"
 msgstr ""
 
 #. Translators: checkbox in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:240
+#: addon/globalPlugins/obsAccess/__init__.py:260
 msgid "&Read the WebSocket port and password from OBS automatically"
 msgstr ""
 
 #. Translators: checkbox in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:274
+#: addon/globalPlugins/obsAccess/__init__.py:294
 msgid "Privacy key also mutes desktop a&udio"
 msgstr ""
 
 #. Translators: checkbox in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:280
+#: addon/globalPlugins/obsAccess/__init__.py:300
 msgid "Warn about m&ic problems while recording or live"
 msgstr ""
 
 #. Translators: checkbox in the add-on settings.
-#: addon/globalPlugins/obsAccess/__init__.py:290
+#: addon/globalPlugins/obsAccess/__init__.py:310
 msgid "Warn about &lost frames while recording or live"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:733
+#. Translators: checkbox in the add-on settings.
+#: addon/globalPlugins/obsAccess/__init__.py:326
+msgid "&Turn on YouTube chat when I go live"
+msgstr ""
+
+#. Translators: checkbox in the add-on settings.
+#: addon/globalPlugins/obsAccess/__init__.py:331
+msgid "&Only read questions, Super Chats, members and moderators"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:786
 msgid "Warning, your mic is muted"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:770
+#: addon/globalPlugins/obsAccess/__init__.py:823
 msgid "Warning, your mic is very quiet"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:863
+#: addon/globalPlugins/obsAccess/__init__.py:916
 msgid "Mic is muted"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:902
+#: addon/globalPlugins/obsAccess/__init__.py:955
 #, python-brace-format
 msgid "{n} problem"
 msgid_plural "{n} problems"
 msgstr[0] ""
 msgstr[1] ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1027
+#: addon/globalPlugins/obsAccess/__init__.py:1080
 msgid "Warning, OBS could not put everything back"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1059 addon/globalPlugins/obsAccess/__init__.py:1072
+#: addon/globalPlugins/obsAccess/__init__.py:1174
+#, python-brace-format
+msgid "Members: {text}"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1187
+msgid "Looking for your YouTube chat"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1188
+msgid "YouTube chat is not set up. Put your channel handle and Google API key in NVDA settings, OBS Studio Access."
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1200
+msgid "Newest message"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1249 addon/globalPlugins/obsAccess/__init__.py:1262
 msgid "No audio sources in OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1170 addon/globalPlugins/obsAccess/__init__.py:1297
+#: addon/globalPlugins/obsAccess/__init__.py:1360 addon/globalPlugins/obsAccess/__init__.py:1487
 msgid "Not recording"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1247
+#: addon/globalPlugins/obsAccess/__init__.py:1437
 msgid "Replay buffer is off. Turn it on in OBS first."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1260 addon/globalPlugins/obsAccess/__init__.py:1006
+#: addon/globalPlugins/obsAccess/__init__.py:1450 addon/globalPlugins/obsAccess/__init__.py:1059
 msgid "Mic muted"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1260 addon/globalPlugins/obsAccess/__init__.py:1029
+#: addon/globalPlugins/obsAccess/__init__.py:1450 addon/globalPlugins/obsAccess/__init__.py:1082
 msgid "Mic on"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1273
+#: addon/globalPlugins/obsAccess/__init__.py:1463
 msgid "No mic"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1287
+#: addon/globalPlugins/obsAccess/__init__.py:1477
 msgid "Not streaming"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1308
+#: addon/globalPlugins/obsAccess/__init__.py:1498
 msgid "The WebSocket server is turned off in OBS, or OBS settings were not found. Turn it on in OBS, Tools menu, WebSocket Server Settings, or type the port and password in NVDA settings, OBS Studio Access."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1314
+#: addon/globalPlugins/obsAccess/__init__.py:1504
 msgid "Not connected. OBS is closed or still starting."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1334
+#: addon/globalPlugins/obsAccess/__init__.py:1524
 msgid "No scenes"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1381
+#: addon/globalPlugins/obsAccess/__init__.py:1571
 msgid "No sources in this scene"
 msgstr ""
 
 #. Translators: shown in the add-on settings when OBS is not connected.
-#: addon/globalPlugins/obsAccess/__init__.py:297
+#: addon/globalPlugins/obsAccess/__init__.py:338
 msgid "Open OBS Studio to choose from its audio sources and scenes."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:376
+#: addon/globalPlugins/obsAccess/__init__.py:424
 msgid "OBS Studio Access could not log in to OBS. Check the WebSocket password."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:542
+#: addon/globalPlugins/obsAccess/__init__.py:591
 msgid "OBS could not do that"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:714
+#: addon/globalPlugins/obsAccess/__init__.py:767
 msgid "Warning, no microphone found in OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:772
+#: addon/globalPlugins/obsAccess/__init__.py:825
 msgid "Warning, your mic is too loud"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:796
+#: addon/globalPlugins/obsAccess/__init__.py:849
 msgid "Stream is good again"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:810
+#: addon/globalPlugins/obsAccess/__init__.py:863
 msgid "OBS is keeping up again"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:867
+#: addon/globalPlugins/obsAccess/__init__.py:920
 msgid "No sound from your mic"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1031
+#: addon/globalPlugins/obsAccess/__init__.py:1084
 msgid "Mic was already muted, so it stays muted"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1184
+#: addon/globalPlugins/obsAccess/__init__.py:1166
+#, python-brace-format
+msgid "{n} more message"
+msgid_plural "{n} more messages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1176
+#, python-brace-format
+msgid "{name}, moderator: {text}"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1178
+#, python-brace-format
+msgid "{name}: {text}"
+msgstr ""
+
+#: addon/globalPlugins/obsAccess/__init__.py:1374
 msgid "Press again to end the stream"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1186
+#: addon/globalPlugins/obsAccess/__init__.py:1376
 msgid "Press again to go live"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1277 addon/globalPlugins/obsAccess/__init__.py:1033 addon/globalPlugins/obsAccess/__init__.py:969 addon/globalPlugins/obsAccess/__init__.py:661
+#: addon/globalPlugins/obsAccess/__init__.py:1467 addon/globalPlugins/obsAccess/__init__.py:1086 addon/globalPlugins/obsAccess/__init__.py:1022 addon/globalPlugins/obsAccess/__init__.py:714
 #, python-brace-format
 msgid "Scene {name}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:609
+#: addon/globalPlugins/obsAccess/__init__.py:660
 msgid "Recording stopped and saved"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:672
+#: addon/globalPlugins/obsAccess/__init__.py:725
 #, python-brace-format
 msgid "Warning, only {gb:.1f} gigabytes of disk space left"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:723
+#: addon/globalPlugins/obsAccess/__init__.py:776
 #, python-brace-format
 msgid "Warning, could not find {name} in OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:793
+#: addon/globalPlugins/obsAccess/__init__.py:846
 #, python-brace-format
 msgid "Stream trouble, losing {n} percent of frames. Your internet may be too slow."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:805
+#: addon/globalPlugins/obsAccess/__init__.py:858
 #, python-brace-format
 msgid "OBS is falling behind, losing {n} percent of frames. Your computer may be overloaded."
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:869
+#: addon/globalPlugins/obsAccess/__init__.py:922
 msgid "Mic is very quiet"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:881
+#: addon/globalPlugins/obsAccess/__init__.py:934
 #, python-brace-format
 msgid "Scene {name} with {n} source showing"
 msgid_plural "Scene {name} with {n} sources showing"
 msgstr[0] ""
 msgstr[1] ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:885
+#: addon/globalPlugins/obsAccess/__init__.py:938
 #, python-brace-format
 msgid "Nothing is showing in scene {name}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:892
+#: addon/globalPlugins/obsAccess/__init__.py:945
 #, python-brace-format
 msgid "Only {gb:.1f} gigabytes of disk space left"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:894
+#: addon/globalPlugins/obsAccess/__init__.py:947
 #, python-brace-format
 msgid "{gb} gigabytes of disk space free"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:959 addon/globalPlugins/obsAccess/__init__.py:1367
+#: addon/globalPlugins/obsAccess/__init__.py:1012 addon/globalPlugins/obsAccess/__init__.py:1557
 #, python-brace-format
 msgid "Already on scene {name}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1004
+#: addon/globalPlugins/obsAccess/__init__.py:1057
 msgid "Mic and desktop audio muted"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1135
+#: addon/globalPlugins/obsAccess/__init__.py:1325
 #, python-brace-format
 msgid "Could not change the volume of {name}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1227
+#: addon/globalPlugins/obsAccess/__init__.py:1417
 #, python-brace-format
 msgid "Could not find {name} in OBS"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1269
+#: addon/globalPlugins/obsAccess/__init__.py:1459
 msgid "Mic not found"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1337
+#: addon/globalPlugins/obsAccess/__init__.py:1527
 #, python-brace-format
 msgid "Only one scene, {name}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1363
+#: addon/globalPlugins/obsAccess/__init__.py:1553
 #, python-brace-format
 msgid "There is only {n} scene"
 msgid_plural "There are only {n} scenes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1423
+#: addon/globalPlugins/obsAccess/__init__.py:1613
 #, python-brace-format
 msgid "{name} shown"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1425
+#: addon/globalPlugins/obsAccess/__init__.py:1615
 #, python-brace-format
 msgid "{name} hidden"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:634
+#: addon/globalPlugins/obsAccess/__init__.py:687
 msgid "Replay buffer on"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:639
+#: addon/globalPlugins/obsAccess/__init__.py:692
 msgid "Replay saved"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:871
+#: addon/globalPlugins/obsAccess/__init__.py:924
 msgid "Mic is too loud"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:873
+#: addon/globalPlugins/obsAccess/__init__.py:926
 msgid "Mic sounds good"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:951
+#: addon/globalPlugins/obsAccess/__init__.py:1004
 msgid "Privacy on"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:951
+#: addon/globalPlugins/obsAccess/__init__.py:1004
 msgid "Warning, privacy did not fully work"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:966
+#: addon/globalPlugins/obsAccess/__init__.py:1019
 #, python-brace-format
 msgid "Could not go to scene {name}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1002
+#: addon/globalPlugins/obsAccess/__init__.py:1055
 #, python-brace-format
 msgid "Could not mute {names}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1114
+#: addon/globalPlugins/obsAccess/__init__.py:1304
 #, python-brace-format
 msgid "{name}, already at the top, {volume}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1139
+#: addon/globalPlugins/obsAccess/__init__.py:1329
 #, python-brace-format
 msgid "{name}, {volume}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1283
+#: addon/globalPlugins/obsAccess/__init__.py:1473
 #, python-brace-format
 msgid "Live for {time}, reconnecting"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1285
+#: addon/globalPlugins/obsAccess/__init__.py:1475
 #, python-brace-format
 msgid "Live for {time}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1293
+#: addon/globalPlugins/obsAccess/__init__.py:1483
 #, python-brace-format
 msgid "Recording {time}, paused"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:1295
+#: addon/globalPlugins/obsAccess/__init__.py:1485
 #, python-brace-format
 msgid "Recording {time}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:607
+#: addon/globalPlugins/obsAccess/__init__.py:658
 #, python-brace-format
 msgid "Recording stopped and saved as {name}"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:636
+#: addon/globalPlugins/obsAccess/__init__.py:689
 msgid "Replay buffer off"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:642
+#: addon/globalPlugins/obsAccess/__init__.py:695
 msgid "Virtual camera on"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:644
+#: addon/globalPlugins/obsAccess/__init__.py:697
 msgid "Virtual camera off"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:654
+#: addon/globalPlugins/obsAccess/__init__.py:707
 #, python-brace-format
 msgid "{name} muted"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:656
+#: addon/globalPlugins/obsAccess/__init__.py:709
 #, python-brace-format
 msgid "{name} unmuted"
 msgstr ""
 
-#: addon/globalPlugins/obsAccess/__init__.py:666
+#: addon/globalPlugins/obsAccess/__init__.py:719
 msgid "OBS is closing"
 msgstr ""

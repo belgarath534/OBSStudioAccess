@@ -25,6 +25,7 @@ from gui.settingsDialogs import NVDASettingsDialog, SettingsPanel
 from logHandler import log
 from scriptHandler import script
 
+from .chat import ChatReader, isImportant, parseTarget
 from .monitor import DropMonitor, MicMonitor, judgeLevel, peakFromMeters
 from .obsClient import ObsClient
 
@@ -41,6 +42,10 @@ READY_LISTEN_SECONDS = 5
 READY_GIVE_UP_SECONDS = 10
 POLL_SECONDS = 5
 LOW_DISK_MB = 5 * 1024
+# After going live, YouTube can take a few minutes to show the stream.
+CHAT_FIND_SECONDS = 300
+CHAT_SPOKEN_AT_ONCE = 5
+CHAT_HISTORY = 500
 # OBS uses -100 for a volume slider that is all the way down.
 VOLUME_OFF_DB = -100
 VOLUME_MIN_DB = -60
@@ -59,6 +64,10 @@ config.conf.spec[CONF_SECTION] = {
 	"streamAlerts": "boolean(default=True)",
 	"privacyScene": "string(default='')",
 	"privacyDesktop": "boolean(default=False)",
+	"chatKey": "string(default='')",
+	"chatChannel": "string(default='')",
+	"chatAuto": "boolean(default=True)",
+	"chatImportant": "boolean(default=False)",
 }
 
 OBS_WS_CONFIG = os.path.join(
@@ -78,6 +87,10 @@ _settings = {
 	"streamAlerts": True,
 	"privacyScene": "",
 	"privacyDesktop": False,
+	"chatKey": "",
+	"chatChannel": "",
+	"chatAuto": True,
+	"chatImportant": False,
 }
 _plugin = None
 
@@ -159,8 +172,10 @@ def helpText():
 		"with Shift for bigger steps. U: mute or unmute that audio source. "
 		"G: good to go check before you start. "
 		"X: privacy, mutes your mic and goes to your safe scene. Press X twice to come back. "
+		"Y: YouTube chat on or off. T: repeat the last chat message. J and K: older and newer chat messages. "
+		"F: every chat message or only important ones. "
 		"B: save replay. C: connection check. Escape: leave OBS keys. "
-		"Shortcuts without OBS keys: NVDA plus Alt plus Shift plus R, P, S, M, D, I, B, G or X do the same things."
+		"Shortcuts without OBS keys: NVDA plus Alt plus Shift plus R, P, S, M, D, I, B, G, X, Y or T do the same things."
 	)
 
 
@@ -205,6 +220,11 @@ LAYER_GESTURES = {
 	"kb:shift+pageUp": "volumeUpMore",
 	"kb:shift+pageDown": "volumeDownMore",
 	"kb:u": "audioMute",
+	"kb:y": "chat",
+	"kb:t": "chatRepeat",
+	"kb:j": "chatOlder",
+	"kb:k": "chatNewer",
+	"kb:f": "chatFilter",
 	"kb:h": "help",
 	"kb:f1": "help",
 	"kb:rightArrow": "nextScene",
@@ -290,6 +310,27 @@ class ObsAccessSettingsPanel(SettingsPanel):
 			wx.CheckBox(self, label=_("Warn about &lost frames while recording or live"))
 		)
 		self.streamAlertsCheck.SetValue(section["streamAlerts"])
+
+		self.chatChannelEdit = helper.addLabeledControl(
+			# Translators: label of a field in the add-on settings.
+			_("&YouTube channel handle, or a link to your stream:"), wx.TextCtrl
+		)
+		self.chatChannelEdit.SetValue(section["chatChannel"])
+		self.chatKeyEdit = helper.addLabeledControl(
+			# Translators: label of a field in the add-on settings.
+			_("&Google API key for YouTube chat:"), wx.TextCtrl, style=wx.TE_PASSWORD
+		)
+		self.chatKeyEdit.SetValue(section["chatKey"])
+		self.chatAutoCheck = helper.addItem(
+			# Translators: checkbox in the add-on settings.
+			wx.CheckBox(self, label=_("&Turn on YouTube chat when I go live"))
+		)
+		self.chatAutoCheck.SetValue(section["chatAuto"])
+		self.chatImportantCheck = helper.addItem(
+			# Translators: checkbox in the add-on settings.
+			wx.CheckBox(self, label=_("&Only read questions, Super Chats, members and moderators"))
+		)
+		self.chatImportantCheck.SetValue(section["chatImportant"])
 		if not names:
 			helper.addItem(wx.StaticText(
 				self,
@@ -329,6 +370,10 @@ class ObsAccessSettingsPanel(SettingsPanel):
 		section["micCheck"] = self.micCheck.GetValue()
 		section["silentSeconds"] = self.silentEdit.GetValue()
 		section["streamAlerts"] = self.streamAlertsCheck.GetValue()
+		section["chatChannel"] = self.chatChannelEdit.GetValue().strip()
+		section["chatKey"] = self.chatKeyEdit.GetValue().strip()
+		section["chatAuto"] = self.chatAutoCheck.GetValue()
+		section["chatImportant"] = self.chatImportantCheck.GetValue()
 		refreshSettings()
 		if _plugin:
 			_plugin.settingsChanged()
@@ -358,6 +403,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._privacyConfirmUntil = 0.0
 		self._expected = {}
 		self._ready = None
+		self._chatReader = None
+		self._chatLog = []
+		self._chatPos = None
 		self._resetMonitoring()
 		refreshSettings()
 		try:
@@ -383,6 +431,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def terminate(self):
 		global _plugin
 		self._stopLayerTimer()
+		self._stopChat()
 		try:
 			NVDASettingsDialog.categoryClasses.remove(ObsAccessSettingsPanel)
 		except ValueError:
@@ -583,6 +632,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._live = bool(stream and stream.get("outputActive"))
 			self._recording = bool(record and record.get("outputActive") and not record.get("outputPaused"))
 			self._updateMonitoring()
+			if self._live:
+				self._autoChat()
 		self._gather([("GetStreamStatus", None), ("GetRecordStatus", None)], got)
 
 	def _onDisconnect(self):
@@ -626,8 +677,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if state == "OBS_WEBSOCKET_OUTPUT_STARTED":
 				self._live = True
 				self._streamDrops.reset()
+				self._autoChat()
 			elif state == "OBS_WEBSOCKET_OUTPUT_STOPPED":
 				self._live = False
+				self._stopChat()
 			self._updateMonitoring()
 		elif eventType == "ReplayBufferStateChanged":
 			if state == "OBS_WEBSOCKET_OUTPUT_STARTED":
@@ -1034,6 +1087,143 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			beep(700)
 			speak(". ".join(parts))
 		self._gather(requests, done)
+
+	# ----- YouTube chat -----
+
+	def _startChat(self, findSeconds, announce=None):
+		target = parseTarget(_settings["chatChannel"])
+		if not target or not _settings["chatKey"]:
+			return False
+		self._chatLog = []
+		self._chatPos = None
+		# Each reader carries its own identity, so a late word from an old one is ignored.
+		reader = ChatReader(
+			_settings["chatKey"], target, findSeconds,
+			onMessages=lambda messages, old: self._onChatMessages(reader, messages, old),
+			onState=lambda code: self._onChatState(reader, code),
+		)
+		self._chatReader = reader
+		if announce:
+			ui.message(announce)
+		reader.start()
+		return True
+
+	def _stopChat(self):
+		reader, self._chatReader = self._chatReader, None
+		if reader:
+			reader.stop()
+
+	def _autoChat(self):
+		if _settings["chatAuto"] and self._chatReader is None:
+			self._startChat(CHAT_FIND_SECONDS)
+
+	def _onChatState(self, reader, code):
+		if reader is not self._chatReader:
+			return
+		texts = {
+			"on": _("YouTube chat on"),
+			"back": _("YouTube chat is back"),
+			"lost": _("YouTube chat connection lost, trying again"),
+			"ended": _("YouTube chat ended"),
+			"disabled": _("Chat is turned off for this stream on YouTube"),
+			"notFound": _("Could not find your live stream on YouTube. If it is unlisted, put its link in the settings."),
+			"noChannel": _("YouTube does not know that channel. Check the handle in the settings."),
+			"badKey": _("YouTube did not accept the API key. Check it in the settings."),
+			"apiOff": _("YouTube Data API is not turned on for your API key"),
+			"quota": _("YouTube chat has used up its limit for today. It works again after midnight Pacific time."),
+			"network": _("Could not reach YouTube"),
+		}
+		speak(texts.get(code) or texts["network"])
+		if code not in ("on", "back", "lost"):
+			self._chatReader = None
+
+	def _onChatMessages(self, reader, messages, old):
+		if reader is not self._chatReader:
+			return
+		# What you type yourself does not need reading back.
+		messages = [m for m in messages if not m["owner"]]
+		self._chatLog.extend(messages)
+		extra = len(self._chatLog) - CHAT_HISTORY
+		if extra > 0:
+			del self._chatLog[:extra]
+			if self._chatPos is not None:
+				self._chatPos = max(0, self._chatPos - extra)
+		if old:
+			return
+		wanted = [m for m in messages if not _settings["chatImportant"] or isImportant(m)]
+		# When chat is fast, money and members always get read, then the newest of the rest.
+		special = [m for m in wanted if m["kind"] != "text"]
+		room = max(0, CHAT_SPOKEN_AT_ONCE - len(special))
+		normal = [m for m in wanted if m["kind"] == "text"]
+		normal = normal[-room:] if room else []
+		if special:
+			beep(1200, 60)
+		for message in wanted:
+			if any(message is m for m in special) or any(message is m for m in normal):
+				speak(self._chatText(message))
+		skipped = len(wanted) - len(special) - len(normal)
+		if skipped:
+			speak(ngettext("{n} more message", "{n} more messages", skipped).format(n=skipped))
+
+	def _chatText(self, message):
+		if message["kind"] == "superChat":
+			text = _("Super Chat, {amount} from {name}: {text}") if message["text"] else _("Super Chat, {amount} from {name}")
+		elif message["kind"] == "superSticker":
+			text = _("Super Sticker, {amount} from {name}: {text}")
+		elif message["kind"] == "event":
+			text = _("Members: {text}")
+		elif message["mod"]:
+			text = _("{name}, moderator: {text}")
+		else:
+			text = _("{name}: {text}")
+		return text.format(**message)
+
+	@script(description=_("YouTube chat: turn on or off"), gesture="kb:NVDA+alt+shift+y")
+	def script_chat(self, gesture):
+		self._afterCommand()
+		if self._chatReader:
+			self._stopChat()
+			ui.message(_("YouTube chat off"))
+		elif not self._startChat(0, _("Looking for your YouTube chat")):
+			ui.message(_(
+				"YouTube chat is not set up. Put your channel handle and Google API key in NVDA settings, OBS Studio Access."
+			))
+
+	def _sayChat(self, pos):
+		if not self._chatLog:
+			ui.message(_("No chat messages"))
+			return
+		last = len(self._chatLog) - 1
+		if pos < 0:
+			ui.message(_("Oldest message"))
+		elif pos > last:
+			ui.message(_("Newest message"))
+		self._chatPos = max(0, min(last, pos))
+		ui.message(self._chatText(self._chatLog[self._chatPos]))
+
+	@script(description=_("YouTube chat: repeat the last message"), gesture="kb:NVDA+alt+shift+t")
+	def script_chatRepeat(self, gesture):
+		self._afterCommand()
+		self._sayChat(len(self._chatLog) - 1)
+
+	@script(description=_("YouTube chat: older message"))
+	def script_chatOlder(self, gesture):
+		self._sayChat((len(self._chatLog) if self._chatPos is None else self._chatPos) - 1)
+
+	@script(description=_("YouTube chat: newer message"))
+	def script_chatNewer(self, gesture):
+		self._sayChat(len(self._chatLog) if self._chatPos is None else self._chatPos + 1)
+
+	@script(description=_("YouTube chat: switch between every message and only important ones"))
+	def script_chatFilter(self, gesture):
+		self._afterCommand()
+		important = not _settings["chatImportant"]
+		config.conf[CONF_SECTION]["chatImportant"] = important
+		refreshSettings()
+		if important:
+			ui.message(_("Only questions, Super Chats, members and moderators"))
+		else:
+			ui.message(_("Every chat message"))
 
 	# ----- volume and mute of every audio source -----
 

@@ -47,12 +47,16 @@ Press **NVDA+Shift+O** to turn on OBS keys. You hear a beep and "OBS". Then pres
 | U | Mute or unmute that audio source |
 | G | Good to go check, before you start |
 | X | Privacy: mute your mic and go to your safe scene. Press X twice to come back |
+| Y | YouTube chat on or off |
+| T | Repeat the last chat message |
+| J and K | Older and newer chat messages |
+| F | Hear every chat message, or only important ones |
 | B | Save a replay, if the replay buffer is on |
 | C | Check the connection to OBS |
 | H or F1 | Hear the list of keys |
 | Escape | Turn off OBS keys |
 
-Most keys turn OBS keys off after you use them, so your keys go straight back to your game. The arrow keys and the audio source keys keep them on. Any key that is not an OBS key also turns them off, and so do 10 seconds with no key presses, so your keyboard never gets stuck.
+Most keys turn OBS keys off after you use them, so your keys go straight back to your game. The arrow keys, the audio source keys, and J and K keep them on. Any key that is not an OBS key also turns them off, and so do 10 seconds with no key presses, so your keyboard never gets stuck.
 
 ## Shortcuts without OBS keys
 
@@ -69,6 +73,8 @@ These work any time, in one press:
 | NVDA+Alt+Shift+B | Save a replay |
 | NVDA+Alt+Shift+G | Good to go check |
 | NVDA+Alt+Shift+X | Privacy on. Press twice within 5 seconds to come back |
+| NVDA+Alt+Shift+Y | YouTube chat on or off |
+| NVDA+Alt+Shift+T | Repeat the last chat message |
 
 You can change any of these, or give the other commands their own keys, in NVDA menu, Preferences, Input gestures, under "OBS Studio".
 
@@ -86,6 +92,27 @@ Coming back needs two presses, so a panicked second press never turns your mic b
 
 Desktop audio keeps playing unless you turn on that setting. A mic added inside a scene as a different kind of source, such as a capture card, is only muted if you pick it as your microphone in the settings.
 
+## YouTube chat
+
+When you go live, new chat messages are read to you, with who wrote them. Super Chats, Super Stickers and new members get a beep first. If chat is fast, you hear the newest few and how many more there were. J and K go back through all of them. What you write yourself is not read.
+
+Your viewers hear NVDA too if OBS records your desktop audio. To keep chat private, send NVDA to a different sound device than the one OBS records.
+
+You need a free API key from Google, once:
+
+1. Go to console.cloud.google.com, sign in, and make a project.
+2. Open "APIs and services", then "Library". Find "YouTube Data API v3" and enable it.
+3. Open "Credentials", then "Create credentials", then "API key". Copy the key. Restrict it to YouTube Data API v3 if you are asked.
+4. In NVDA settings, OBS Studio Access, type your channel handle, such as @yourname, and paste the key.
+
+Keep the key to yourself. NVDA saves it in its own settings file, not encrypted.
+
+Good to know:
+
+- YouTube can take a few minutes to show a new stream. The add-on keeps looking for 5 minutes. After that, press Y to look again.
+- For an unlisted stream, put the link to the stream in the settings in place of your handle. Private and members-only streams do not work.
+- Google's free daily limit is enough for about 4 to 6 hours of chat a day. New messages can take 8 to 12 seconds to be read.
+
 ## Settings
 
 NVDA menu, Preferences, Settings, then the "OBS Studio Access" category:
@@ -97,10 +124,13 @@ NVDA menu, Preferences, Settings, then the "OBS Studio Access" category:
 - **Warn about mic problems while recording or live**: on by default.
 - **Warn when the mic is silent for this many seconds**: 30 by default. If you use a noise gate and get warnings when you are just not talking, make this longer.
 - **Warn about lost frames while recording or live**: on by default.
+- **YouTube channel handle, or a link to your stream** and **Google API key for YouTube chat**: see YouTube chat above.
+- **Turn on YouTube chat when I go live**: on by default, once the two fields above are filled in.
+- **Only read questions, Super Chats, members and moderators**: off by default.
 
 ## Privacy
 
-The add-on only connects to OBS on your own computer (127.0.0.1). It does not send anything anywhere else.
+The add-on connects to OBS on your own computer (127.0.0.1). If you set up YouTube chat, it also asks YouTube for your stream and its chat, using your API key. It does not send anything anywhere else.
 
 ## Building
 
@@ -112,6 +142,7 @@ Tests that use a fake NVDA and a fake OBS:
 python tests/test_layer.py addon/globalPlugins/obsAccess
 python tests/test_obsclient.py addon/globalPlugins/obsAccess
 python tests/test_features.py addon/globalPlugins/obsAccess
+python tests/test_chat.py addon/globalPlugins/obsAccess
 ```
 
 ## Translating
