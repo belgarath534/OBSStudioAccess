@@ -26,7 +26,6 @@ Compared with OBS Access Plus 1.0.2 (by Muhammad Furqan), from its README, Decem
 - Names for unlabeled OBS controls, and plain-language settings help.
 - Shortcuts to jump to each OBS dock.
 - Studio Mode transition.
-- Virtual camera announcements.
 - Offers to turn on the WebSocket server for you.
 
 ## We have these and its README does not mention them
