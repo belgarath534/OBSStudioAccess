@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>OBS Studio Access</title></head>
+<body>
+<h1>OBS Studio Access</h1>
+<p>An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It tells you what OBS is doing and lets you control OBS from any app, even while you are in a game.</p>
+<h2>What it says by itself</h2>
+<ul><li>Recording started, paused, resumed, stopped and saved, with the file name.</li><li>Stream is live, stream ended, connection lost, reconnected.</li><li>Mic or desktop audio muted or unmuted.</li><li>Scene changes.</li><li>A warning when you start recording with less than 5 gigabytes of disk space left.</li><li>"OBS connected" when you open OBS, and "OBS disconnected" when you close it.</li></ul>
+<h2>Requirements</h2>
+<ul><li>NVDA 2024.1 or newer.</li><li>OBS Studio 28 or newer. Older OBS does not have the built-in WebSocket server.</li></ul>
+<h2>Setup</h2>
+<ol><li>In OBS, open the Tools menu, then WebSocket Server Settings.</li><li>Check "Enable WebSocket server" and "Enable Authentication", and set a password.</li><li>Install the add-on and restart NVDA. When OBS is open you hear "OBS connected".</li></ol>
+<p>The add-on reads the port and password straight from OBS, so there is nothing to set up in NVDA. If you use portable OBS, or the add-on cannot find OBS's settings, type the port and password in NVDA settings (see below).</p>
+<h2>OBS keys</h2>
+<p>Press <strong>NVDA+Shift+O</strong> to turn on OBS keys. You hear a beep and "OBS". Then press one of these:</p>
+<table>
+<tr><th>Key</th><th>What it does</th></tr>
+<tr><td>R</td><td>Start or stop recording</td></tr>
+<tr><td>P</td><td>Pause or resume recording</td></tr>
+<tr><td>S</td><td>Start or stop streaming. Press S twice within 5 seconds so you never go live by accident</td></tr>
+<tr><td>M</td><td>Mute or unmute your mic</td></tr>
+<tr><td>D</td><td>Mute or unmute desktop audio</td></tr>
+<tr><td>I</td><td>Status: recording and streaming time, scene, and mic</td></tr>
+<tr><td>Left and Right arrows</td><td>Previous or next scene</td></tr>
+<tr><td>1 to 9</td><td>Go to that scene</td></tr>
+<tr><td>Up and Down arrows</td><td>Move through the sources in the scene, with visible or hidden</td></tr>
+<tr><td>Space or Enter</td><td>Show or hide the source you are on</td></tr>
+<tr><td>B</td><td>Save a replay, if the replay buffer is on</td></tr>
+<tr><td>C</td><td>Check the connection to OBS</td></tr>
+<tr><td>H or F1</td><td>Hear the list of keys</td></tr>
+<tr><td>Escape</td><td>Turn off OBS keys</td></tr>
+</table>
+<p>Most keys turn OBS keys off after you use them, so your keys go straight back to your game. The arrow keys keep them on. Any key that is not an OBS key also turns them off, and so do 10 seconds with no key presses, so your keyboard never gets stuck.</p>
+<h2>Shortcuts without OBS keys</h2>
+<p>These work any time, in one press:</p>
+<table>
+<tr><th>Shortcut</th><th>What it does</th></tr>
+<tr><td>NVDA+Alt+Shift+R</td><td>Start or stop recording</td></tr>
+<tr><td>NVDA+Alt+Shift+P</td><td>Pause or resume recording</td></tr>
+<tr><td>NVDA+Alt+Shift+S</td><td>Start or stop streaming (press twice within 5 seconds)</td></tr>
+<tr><td>NVDA+Alt+Shift+M</td><td>Mute or unmute your mic</td></tr>
+<tr><td>NVDA+Alt+Shift+D</td><td>Mute or unmute desktop audio</td></tr>
+<tr><td>NVDA+Alt+Shift+I</td><td>Status</td></tr>
+<tr><td>NVDA+Alt+Shift+B</td><td>Save a replay</td></tr>
+</table>
+<p>You can change any of these, or give the other commands their own keys, in NVDA menu, Preferences, Input gestures, under "OBS Studio".</p>
+<h2>Settings</h2>
+<p>NVDA menu, Preferences, Settings, then the "OBS Studio Access" category:</p>
+<ul><li><strong>Keep OBS keys on until I press Escape</strong>: handy when you want to do several things in a row.</li><li><strong>Read the WebSocket port and password from OBS automatically</strong>: on by default. Turn it off to type the port and password yourself.</li><li><strong>Microphone that M mutes</strong> and <strong>Desktop audio that D mutes</strong>: "Automatic" uses OBS's own Mic/Aux and Desktop Audio. Open OBS before opening settings to pick from your audio sources.</li></ul>
+<h2>Privacy</h2>
+<p>The add-on only connects to OBS on your own computer (127.0.0.1). It does not send anything anywhere else.</p>
+<h2>Building</h2>
+<p>Run <code>python build.py</code> with Python 3.11 or newer. It makes <code>dist/obsAccess-&lt;version&gt;.nvda-addon</code> and updates the translation template <code>obsAccess.pot</code>.</p>
+<p>Tests that use a fake NVDA and a fake OBS:</p>
+<pre><code>python tests/test_layer.py addon/globalPlugins/obsAccess
+python tests/test_obsclient.py addon/globalPlugins/obsAccess</code></pre>
+<h2>Translating</h2>
+<p>Copy <code>obsAccess.pot</code> to <code>addon/locale/&lt;language&gt;/LC_MESSAGES/nvda.po</code>, translate it with a tool like Poedit, and run <code>python build.py</code>.</p>
+<h2>License</h2>
+<p>GNU General Public License, version 2. See <a href="COPYING.txt">COPYING.txt</a>.</p>
+</body>
+</html>
