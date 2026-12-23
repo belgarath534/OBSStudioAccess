@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+- Mic check: a warning when your mic is muted, silent, very quiet or too loud while you record or stream.
+- Stream trouble alerts: a warning when frames are being lost, with how many, and whether it is your internet or your computer.
+- Good to go check: OBS keys then G, or NVDA+Alt+Shift+G.
+- Privacy key: OBS keys then X, or NVDA+Alt+Shift+X. Mutes your mics and goes to your safe scene. Press twice to come back.
+- Volume and mute for every audio source: OBS keys, then Tab, Page Up, Page Down and U.
+- New settings for all of these.
+
 ## 1.2.0
 
 - New settings in NVDA menu, Preferences, Settings, OBS Studio Access:

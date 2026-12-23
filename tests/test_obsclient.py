@@ -41,6 +41,11 @@ def server(srv):
     send_frame(c, {"op": 7, "d": {"requestType": r["d"]["requestType"], "requestId": r["d"]["requestId"],
         "requestStatus": {"result": True, "code": 100}, "responseData": {"outputActive": True, "outputTimecode": "00:05:03.120", "pad": "x" * 300}}}, split=True)
     send_frame(c, {"op": 5, "d": {"eventType": "RecordStateChanged", "eventIntent": 64, "eventData": {"outputState": "OBS_WEBSOCKET_OUTPUT_STARTED"}}})
+    # Turning mic levels on must not look like a new connection.
+    cl.setMeters(True)
+    r = recv_frame(c)
+    results["meters"] = (r["op"], r["d"]["eventSubscriptions"])
+    send_frame(c, {"op": 2, "d": {"negotiatedRpcVersion": 1}})
     time.sleep(0.5)
     c.sendall(bytes([0x88, 2]) + struct.pack("!H", 1000))
     time.sleep(0.5); c.close()
@@ -57,3 +62,9 @@ cl = ObsClient(lambda: ("127.0.0.1", port, PASSWORD),
 cl.start(); time.sleep(3); cl.stop()
 print("results:", results)
 for e in events: print(e)
+
+kinds = [e[0] for e in events]
+ok = (results.get("auth_ok") and results.get("meters") == (3, 77 | 65536)
+    and kinds == ["CONNECT", "RESP", "RecordStateChanged", "DISCONNECT"])
+print("PASS" if ok else "FAIL")
+sys.exit(0 if ok else 1)

@@ -5,7 +5,7 @@
 <h1>OBS Studio Access</h1>
 <p>An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It tells you what OBS is doing and lets you control OBS from any app, even while you are in a game.</p>
 <h2>What it says by itself</h2>
-<ul><li>Recording started, paused, resumed, stopped and saved, with the file name.</li><li>Stream is live, stream ended, connection lost, reconnected.</li><li>Mic or desktop audio muted or unmuted.</li><li>Scene changes.</li><li>A warning when you start recording with less than 5 gigabytes of disk space left.</li><li>"OBS connected" when you open OBS, and "OBS disconnected" when you close it.</li></ul>
+<ul><li>Recording started, paused, resumed, stopped and saved, with the file name.</li><li>Stream is live, stream ended, connection lost, reconnected.</li><li>Mic or desktop audio muted or unmuted.</li><li>Scene changes.</li><li>A warning when you start recording with less than 5 gigabytes of disk space left.</li><li>Mic problems while you record or stream: muted when you start, no sound, very quiet, or too loud.</li><li>Lost frames while you record or stream, how many, and whether your internet or your computer is the likely cause. It also tells you when things are good again.</li><li>"OBS connected" when you open OBS, and "OBS disconnected" when you close it.</li></ul>
 <h2>Requirements</h2>
 <ul><li>NVDA 2024.1 or newer.</li><li>OBS Studio 28 or newer. Older OBS does not have the built-in WebSocket server.</li></ul>
 <h2>Setup</h2>
@@ -25,12 +25,17 @@
 <tr><td>1 to 9</td><td>Go to that scene</td></tr>
 <tr><td>Up and Down arrows</td><td>Move through the sources in the scene, with visible or hidden</td></tr>
 <tr><td>Space or Enter</td><td>Show or hide the source you are on</td></tr>
+<tr><td>Tab and Shift+Tab</td><td>Move through all audio sources, with volume and muted or on</td></tr>
+<tr><td>Page Up and Page Down</td><td>Turn that audio source up or down by 1 decibel. Hold Shift for 5</td></tr>
+<tr><td>U</td><td>Mute or unmute that audio source</td></tr>
+<tr><td>G</td><td>Good to go check, before you start</td></tr>
+<tr><td>X</td><td>Privacy: mute your mic and go to your safe scene. Press X twice to come back</td></tr>
 <tr><td>B</td><td>Save a replay, if the replay buffer is on</td></tr>
 <tr><td>C</td><td>Check the connection to OBS</td></tr>
 <tr><td>H or F1</td><td>Hear the list of keys</td></tr>
 <tr><td>Escape</td><td>Turn off OBS keys</td></tr>
 </table>
-<p>Most keys turn OBS keys off after you use them, so your keys go straight back to your game. The arrow keys keep them on. Any key that is not an OBS key also turns them off, and so do 10 seconds with no key presses, so your keyboard never gets stuck.</p>
+<p>Most keys turn OBS keys off after you use them, so your keys go straight back to your game. The arrow keys and the audio source keys keep them on. Any key that is not an OBS key also turns them off, and so do 10 seconds with no key presses, so your keyboard never gets stuck.</p>
 <h2>Shortcuts without OBS keys</h2>
 <p>These work any time, in one press:</p>
 <table>
@@ -42,18 +47,28 @@
 <tr><td>NVDA+Alt+Shift+D</td><td>Mute or unmute desktop audio</td></tr>
 <tr><td>NVDA+Alt+Shift+I</td><td>Status</td></tr>
 <tr><td>NVDA+Alt+Shift+B</td><td>Save a replay</td></tr>
+<tr><td>NVDA+Alt+Shift+G</td><td>Good to go check</td></tr>
+<tr><td>NVDA+Alt+Shift+X</td><td>Privacy on. Press twice within 5 seconds to come back</td></tr>
 </table>
 <p>You can change any of these, or give the other commands their own keys, in NVDA menu, Preferences, Input gestures, under "OBS Studio".</p>
+<h2>Good to go check</h2>
+<p>Press G and talk into your mic. After about 5 seconds you hear "Good to go", or what is wrong: mic muted, silent, quiet or too loud, nothing showing in your scene, or low disk space.</p>
+<p>It cannot see the picture, so it cannot tell if a camera or game source is black. It also cannot test your internet before you go live. Once you are live, the lost frames warning does that.</p>
+<h2>Privacy key</h2>
+<p>Press X when someone walks in or something private comes up. It mutes every microphone OBS knows about and goes to your safe scene. Make a scene in OBS for this, such as "Be right back", and pick it in the settings below. Until you pick one, the privacy key only mutes, and it tells you your scene is still showing.</p>
+<p>Coming back needs two presses, so a panicked second press never turns your mic back on. Mics that were already muted stay muted.</p>
+<p>Desktop audio keeps playing unless you turn on that setting. A mic added inside a scene as a different kind of source, such as a capture card, is only muted if you pick it as your microphone in the settings.</p>
 <h2>Settings</h2>
 <p>NVDA menu, Preferences, Settings, then the "OBS Studio Access" category:</p>
-<ul><li><strong>Keep OBS keys on until I press Escape</strong>: handy when you want to do several things in a row.</li><li><strong>Read the WebSocket port and password from OBS automatically</strong>: on by default. Turn it off to type the port and password yourself.</li><li><strong>Microphone that M mutes</strong> and <strong>Desktop audio that D mutes</strong>: "Automatic" uses OBS's own Mic/Aux and Desktop Audio. Open OBS before opening settings to pick from your audio sources.</li></ul>
+<ul><li><strong>Keep OBS keys on until I press Escape</strong>: handy when you want to do several things in a row.</li><li><strong>Read the WebSocket port and password from OBS automatically</strong>: on by default. Turn it off to type the port and password yourself.</li><li><strong>Microphone that M mutes</strong> and <strong>Desktop audio that D mutes</strong>: "Automatic" uses OBS's own Mic/Aux and Desktop Audio. Open OBS before opening settings to pick from your audio sources.</li><li><strong>Safe scene for the privacy key</strong> and <strong>Privacy key also mutes desktop audio</strong>.</li><li><strong>Warn about mic problems while recording or live</strong>: on by default.</li><li><strong>Warn when the mic is silent for this many seconds</strong>: 30 by default. If you use a noise gate and get warnings when you are just not talking, make this longer.</li><li><strong>Warn about lost frames while recording or live</strong>: on by default.</li></ul>
 <h2>Privacy</h2>
 <p>The add-on only connects to OBS on your own computer (127.0.0.1). It does not send anything anywhere else.</p>
 <h2>Building</h2>
 <p>Run <code>python build.py</code> with Python 3.11 or newer. It makes <code>dist/obsAccess-&lt;version&gt;.nvda-addon</code> and updates the translation template <code>obsAccess.pot</code>.</p>
 <p>Tests that use a fake NVDA and a fake OBS:</p>
 <pre><code>python tests/test_layer.py addon/globalPlugins/obsAccess
-python tests/test_obsclient.py addon/globalPlugins/obsAccess</code></pre>
+python tests/test_obsclient.py addon/globalPlugins/obsAccess
+python tests/test_features.py addon/globalPlugins/obsAccess</code></pre>
 <h2>Translating</h2>
 <p>Copy <code>obsAccess.pot</code> to <code>addon/locale/&lt;language&gt;/LC_MESSAGES/nvda.po</code>, translate it with a tool like Poedit, and run <code>python build.py</code>.</p>
 <h2>License</h2>

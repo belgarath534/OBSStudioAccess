@@ -11,6 +11,7 @@ import os
 import socket
 import struct
 import threading
+import time
 import uuid
 
 # Event subscription bits from the obs-websocket 5 protocol.
@@ -19,6 +20,9 @@ SUB_SCENES = 4
 SUB_INPUTS = 8
 SUB_OUTPUTS = 64
 SUBSCRIPTIONS = SUB_GENERAL | SUB_SCENES | SUB_INPUTS | SUB_OUTPUTS
+
+# Mic and desktop levels, sent about 20 times a second, so only asked for when needed.
+SUB_VOLUME_METERS = 1 << 16
 
 CLOSE_AUTH_FAILED = 4009
 
@@ -34,7 +38,7 @@ class ObsClient(threading.Thread):
 	Callbacks are called from this background thread.
 	"""
 
-	def __init__(self, getSettings, onEvent, onConnect, onDisconnect, onAuthFailed, onDisabled=None):
+	def __init__(self, getSettings, onEvent, onConnect, onDisconnect, onAuthFailed, onDisabled=None, onTick=None):
 		super().__init__(name="obsAccessClient", daemon=True)
 		self._getSettings = getSettings
 		self._onEvent = onEvent
@@ -42,6 +46,8 @@ class ObsClient(threading.Thread):
 		self._onDisconnect = onDisconnect
 		self._onAuthFailed = onAuthFailed
 		self._onDisabled = onDisabled
+		self._onTick = onTick
+		self._meters = False
 		self._stopEvent = threading.Event()
 		self._wake = threading.Event()
 		self._sock = None
@@ -64,6 +70,20 @@ class ObsClient(threading.Thread):
 		"""Drop the connection and connect again soon with fresh settings."""
 		self._wake.set()
 		self._closeSocket()
+
+	def setMeters(self, on):
+		"""Turn InputVolumeMeters events on or off."""
+		if on == self._meters:
+			return
+		self._meters = on
+		if self.identified:
+			try:
+				self._sendText(json.dumps({"op": 3, "d": {"eventSubscriptions": self._subscriptions()}}))
+			except Exception:
+				pass
+
+	def _subscriptions(self):
+		return SUBSCRIPTIONS | (SUB_VOLUME_METERS if self._meters else 0)
 
 	def _sleep(self, seconds):
 		self._wake.wait(seconds)
@@ -192,12 +212,16 @@ class ObsClient(threading.Thread):
 		sock.settimeout(0.5)
 
 	def _loop(self):
+		nextTick = time.monotonic() + 1
 		while not self._stopEvent.is_set():
 			while True:
 				frame = self._readFrame()
 				if frame is None:
 					break
 				self._handleFrame(*frame)
+			if self._onTick and self.identified and time.monotonic() >= nextTick:
+				nextTick = time.monotonic() + 1
+				self._safe(self._onTick)
 			sock = self._sock
 			if sock is None:
 				raise ConnectionError("socket closed")
@@ -270,7 +294,7 @@ class ObsClient(threading.Thread):
 		op = msg.get("op")
 		d = msg.get("d") or {}
 		if op == 0:  # Hello
-			identify = {"rpcVersion": 1, "eventSubscriptions": SUBSCRIPTIONS}
+			identify = {"rpcVersion": 1, "eventSubscriptions": self._subscriptions()}
 			auth = d.get("authentication")
 			if auth:
 				secret = base64.b64encode(
@@ -281,8 +305,10 @@ class ObsClient(threading.Thread):
 				).decode("ascii")
 			self._sendText(json.dumps({"op": 1, "d": identify}))
 		elif op == 2:  # Identified
-			self.identified = True
-			self._safe(self._onConnect)
+			# OBS also sends this after setMeters, when we were already connected.
+			if not self.identified:
+				self.identified = True
+				self._safe(self._onConnect)
 		elif op == 5:  # Event
 			self._safe(self._onEvent, d.get("eventType", ""), d.get("eventData") or {})
 		elif op == 7:  # RequestResponse
