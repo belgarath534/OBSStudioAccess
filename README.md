@@ -1,6 +1,6 @@
 # OBS Studio Access
 
-An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It tells you what OBS is doing and lets you control OBS from any app, even while you are in a game.
+An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It tells you what OBS is doing and lets you control OBS from any app, even while you are in a game. It can also read your YouTube live chat to you.
 
 ## What it says by itself
 
@@ -8,6 +8,7 @@ An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It
 - Stream is live, stream ended, connection lost, reconnected.
 - Mic or desktop audio muted or unmuted.
 - Scene changes.
+- New YouTube chat messages while you are live, once you set that up.
 - A warning when you start recording with less than 5 gigabytes of disk space left.
 - Mic problems while you record or stream: muted when you start, no sound, very quiet, or too loud.
 - Lost frames while you record or stream, how many, and whether your internet or your computer is the likely cause. It also tells you when things are good again.
@@ -94,24 +95,55 @@ Desktop audio keeps playing unless you turn on that setting. A mic added inside 
 
 ## YouTube chat
 
-When you go live, new chat messages are read to you, with who wrote them. Super Chats, Super Stickers and new members get a beep first. If chat is fast, you hear the newest few and how many more there were. J and K go back through all of them. What you write yourself is not read.
+When you go live, new chat messages are read to you, with who wrote them. Super Chats, Super Stickers and new members get a beep first. What you write yourself is not read.
 
-Your viewers hear NVDA too if OBS records your desktop audio. To keep chat private, send NVDA to a different sound device than the one OBS records.
+### Does it read the whole chat?
 
-You need a free API key from Google, once:
+Yes, unless chat is very fast. The add-on looks for new messages every 8 to 12 seconds and reads up to 5 each time. If there are more, you hear the newest ones and how many more there were. Super Chats and members are never skipped. J and K go back through the last 500 messages, including the ones that were not read.
 
-1. Go to console.cloud.google.com, sign in, and make a project.
-2. Open "APIs and services", then "Library". Find "YouTube Data API v3" and enable it.
-3. Open "Credentials", then "Create credentials", then "API key". Copy the key. Restrict it to YouTube Data API v3 if you are asked.
-4. In NVDA settings, OBS Studio Access, type your channel handle, such as @yourname, and paste the key.
+If that is too much talking, press F in OBS keys. Then you only hear questions, Super Chats, members and moderators. Press F again for everything, or Y to turn chat off.
 
-Keep the key to yourself. NVDA saves it in its own settings file, not encrypted.
+### Set it up
 
-Good to know:
+You do this once. It is free. YouTube only lets programs read chat with a key from Google, so everyone who uses this needs their own.
 
-- YouTube can take a few minutes to show a new stream. The add-on keeps looking for 5 minutes. After that, press Y to look again.
-- For an unlisted stream, put the link to the stream in the settings in place of your handle. Private and members-only streams do not work.
-- Google's free daily limit is enough for about 4 to 6 hours of chat a day. New messages can take 8 to 12 seconds to be read.
+Get the key:
+
+1. Go to [console.cloud.google.com](https://console.cloud.google.com) and sign in with a Google account. It does not have to be the one your channel is on.
+2. Make a new project. Any name is fine, such as "OBS chat".
+3. Open "APIs and services", then "Library". Search for "YouTube Data API v3", open it and press Enable.
+4. Open "APIs and services", then "Credentials". Press "Create credentials", then "API key".
+5. If you are asked to restrict the key, choose YouTube Data API v3.
+6. Copy the key. It is a long line of letters and numbers.
+
+Give it to the add-on:
+
+1. Open the NVDA menu, Preferences, Settings, then the "OBS Studio Access" category.
+2. In "YouTube channel handle, or a link to your stream", type your handle, such as @yourname.
+3. In "Google API key for YouTube chat", paste the key.
+4. Press OK.
+
+Next time you go live, you hear "YouTube chat on". You can also press Y in OBS keys to turn it on.
+
+Keep the key to yourself, and never show or say it on stream. NVDA saves it in its own settings file, not encrypted. If someone gets it, delete it on the Credentials page and make a new one.
+
+### Keep your viewers from hearing NVDA
+
+If OBS records your desktop audio, your viewers hear NVDA read the chat. To stop that, send NVDA to a different sound device, such as a USB headset, than the one OBS records. In newer NVDA the output device is in NVDA settings, under Audio. In older NVDA it is in the Select Synthesizer window.
+
+### If it does not work
+
+| You hear | What to do |
+| --- | --- |
+| YouTube chat is not set up | Fill in both the handle and the key in the settings |
+| Could not find your live stream on YouTube | A new stream can take a few minutes to show up. Wait, then press Y. If the stream is unlisted, put its link in the settings in place of your handle |
+| YouTube does not know that channel | Check the spelling of your handle |
+| YouTube did not accept the API key | Copy the key again, all of it |
+| YouTube Data API is not turned on for your API key | Do step 3 above, in the same project as the key |
+| Chat is turned off for this stream | Turn on chat for the stream in YouTube Studio |
+| YouTube chat has used up its limit for today | The free limit covers about 4 to 6 hours of chat a day. It starts again at midnight Pacific time |
+
+Private and members-only streams do not work. Twitch chat is not supported yet.
 
 ## Settings
 

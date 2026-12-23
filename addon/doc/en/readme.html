@@ -3,9 +3,9 @@
 <head><meta charset="utf-8"><title>OBS Studio Access</title></head>
 <body>
 <h1>OBS Studio Access</h1>
-<p>An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It tells you what OBS is doing and lets you control OBS from any app, even while you are in a game.</p>
+<p>An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It tells you what OBS is doing and lets you control OBS from any app, even while you are in a game. It can also read your YouTube live chat to you.</p>
 <h2>What it says by itself</h2>
-<ul><li>Recording started, paused, resumed, stopped and saved, with the file name.</li><li>Stream is live, stream ended, connection lost, reconnected.</li><li>Mic or desktop audio muted or unmuted.</li><li>Scene changes.</li><li>A warning when you start recording with less than 5 gigabytes of disk space left.</li><li>Mic problems while you record or stream: muted when you start, no sound, very quiet, or too loud.</li><li>Lost frames while you record or stream, how many, and whether your internet or your computer is the likely cause. It also tells you when things are good again.</li><li>"OBS connected" when you open OBS, and "OBS disconnected" when you close it.</li></ul>
+<ul><li>Recording started, paused, resumed, stopped and saved, with the file name.</li><li>Stream is live, stream ended, connection lost, reconnected.</li><li>Mic or desktop audio muted or unmuted.</li><li>Scene changes.</li><li>New YouTube chat messages while you are live, once you set that up.</li><li>A warning when you start recording with less than 5 gigabytes of disk space left.</li><li>Mic problems while you record or stream: muted when you start, no sound, very quiet, or too loud.</li><li>Lost frames while you record or stream, how many, and whether your internet or your computer is the likely cause. It also tells you when things are good again.</li><li>"OBS connected" when you open OBS, and "OBS disconnected" when you close it.</li></ul>
 <h2>Requirements</h2>
 <ul><li>NVDA 2024.1 or newer.</li><li>OBS Studio 28 or newer. Older OBS does not have the built-in WebSocket server.</li></ul>
 <h2>Setup</h2>
@@ -65,13 +65,32 @@
 <p>Coming back needs two presses, so a panicked second press never turns your mic back on. Mics that were already muted stay muted.</p>
 <p>Desktop audio keeps playing unless you turn on that setting. A mic added inside a scene as a different kind of source, such as a capture card, is only muted if you pick it as your microphone in the settings.</p>
 <h2>YouTube chat</h2>
-<p>When you go live, new chat messages are read to you, with who wrote them. Super Chats, Super Stickers and new members get a beep first. If chat is fast, you hear the newest few and how many more there were. J and K go back through all of them. What you write yourself is not read.</p>
-<p>Your viewers hear NVDA too if OBS records your desktop audio. To keep chat private, send NVDA to a different sound device than the one OBS records.</p>
-<p>You need a free API key from Google, once:</p>
-<ol><li>Go to console.cloud.google.com, sign in, and make a project.</li><li>Open "APIs and services", then "Library". Find "YouTube Data API v3" and enable it.</li><li>Open "Credentials", then "Create credentials", then "API key". Copy the key. Restrict it to YouTube Data API v3 if you are asked.</li><li>In NVDA settings, OBS Studio Access, type your channel handle, such as @yourname, and paste the key.</li></ol>
-<p>Keep the key to yourself. NVDA saves it in its own settings file, not encrypted.</p>
-<p>Good to know:</p>
-<ul><li>YouTube can take a few minutes to show a new stream. The add-on keeps looking for 5 minutes. After that, press Y to look again.</li><li>For an unlisted stream, put the link to the stream in the settings in place of your handle. Private and members-only streams do not work.</li><li>Google's free daily limit is enough for about 4 to 6 hours of chat a day. New messages can take 8 to 12 seconds to be read.</li></ul>
+<p>When you go live, new chat messages are read to you, with who wrote them. Super Chats, Super Stickers and new members get a beep first. What you write yourself is not read.</p>
+<h3>Does it read the whole chat?</h3>
+<p>Yes, unless chat is very fast. The add-on looks for new messages every 8 to 12 seconds and reads up to 5 each time. If there are more, you hear the newest ones and how many more there were. Super Chats and members are never skipped. J and K go back through the last 500 messages, including the ones that were not read.</p>
+<p>If that is too much talking, press F in OBS keys. Then you only hear questions, Super Chats, members and moderators. Press F again for everything, or Y to turn chat off.</p>
+<h3>Set it up</h3>
+<p>You do this once. It is free. YouTube only lets programs read chat with a key from Google, so everyone who uses this needs their own.</p>
+<p>Get the key:</p>
+<ol><li>Go to <a href="https://console.cloud.google.com">console.cloud.google.com</a> and sign in with a Google account. It does not have to be the one your channel is on.</li><li>Make a new project. Any name is fine, such as "OBS chat".</li><li>Open "APIs and services", then "Library". Search for "YouTube Data API v3", open it and press Enable.</li><li>Open "APIs and services", then "Credentials". Press "Create credentials", then "API key".</li><li>If you are asked to restrict the key, choose YouTube Data API v3.</li><li>Copy the key. It is a long line of letters and numbers.</li></ol>
+<p>Give it to the add-on:</p>
+<ol><li>Open the NVDA menu, Preferences, Settings, then the "OBS Studio Access" category.</li><li>In "YouTube channel handle, or a link to your stream", type your handle, such as @yourname.</li><li>In "Google API key for YouTube chat", paste the key.</li><li>Press OK.</li></ol>
+<p>Next time you go live, you hear "YouTube chat on". You can also press Y in OBS keys to turn it on.</p>
+<p>Keep the key to yourself, and never show or say it on stream. NVDA saves it in its own settings file, not encrypted. If someone gets it, delete it on the Credentials page and make a new one.</p>
+<h3>Keep your viewers from hearing NVDA</h3>
+<p>If OBS records your desktop audio, your viewers hear NVDA read the chat. To stop that, send NVDA to a different sound device, such as a USB headset, than the one OBS records. In newer NVDA the output device is in NVDA settings, under Audio. In older NVDA it is in the Select Synthesizer window.</p>
+<h3>If it does not work</h3>
+<table>
+<tr><th>You hear</th><th>What to do</th></tr>
+<tr><td>YouTube chat is not set up</td><td>Fill in both the handle and the key in the settings</td></tr>
+<tr><td>Could not find your live stream on YouTube</td><td>A new stream can take a few minutes to show up. Wait, then press Y. If the stream is unlisted, put its link in the settings in place of your handle</td></tr>
+<tr><td>YouTube does not know that channel</td><td>Check the spelling of your handle</td></tr>
+<tr><td>YouTube did not accept the API key</td><td>Copy the key again, all of it</td></tr>
+<tr><td>YouTube Data API is not turned on for your API key</td><td>Do step 3 above, in the same project as the key</td></tr>
+<tr><td>Chat is turned off for this stream</td><td>Turn on chat for the stream in YouTube Studio</td></tr>
+<tr><td>YouTube chat has used up its limit for today</td><td>The free limit covers about 4 to 6 hours of chat a day. It starts again at midnight Pacific time</td></tr>
+</table>
+<p>Private and members-only streams do not work. Twitch chat is not supported yet.</p>
 <h2>Settings</h2>
 <p>NVDA menu, Preferences, Settings, then the "OBS Studio Access" category:</p>
 <ul><li><strong>Keep OBS keys on until I press Escape</strong>: handy when you want to do several things in a row.</li><li><strong>Read the WebSocket port and password from OBS automatically</strong>: on by default. Turn it off to type the port and password yourself.</li><li><strong>Microphone that M mutes</strong> and <strong>Desktop audio that D mutes</strong>: "Automatic" uses OBS's own Mic/Aux and Desktop Audio. Open OBS before opening settings to pick from your audio sources.</li><li><strong>Safe scene for the privacy key</strong> and <strong>Privacy key also mutes desktop audio</strong>.</li><li><strong>Warn about mic problems while recording or live</strong>: on by default.</li><li><strong>Warn when the mic is silent for this many seconds</strong>: 30 by default. If you use a noise gate and get warnings when you are just not talking, make this longer.</li><li><strong>Warn about lost frames while recording or live</strong>: on by default.</li><li><strong>YouTube channel handle, or a link to your stream</strong> and <strong>Google API key for YouTube chat</strong>: see YouTube chat above.</li><li><strong>Turn on YouTube chat when I go live</strong>: on by default, once the two fields above are filled in.</li><li><strong>Only read questions, Super Chats, members and moderators</strong>: off by default.</li></ul>
