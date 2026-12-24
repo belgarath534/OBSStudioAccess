@@ -5,7 +5,7 @@
 <h1>OBS Studio Access</h1>
 <p>An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It tells you what OBS is doing and lets you control OBS from any app, even while you are in a game. It can also read your YouTube live chat to you.</p>
 <h2>What it says by itself</h2>
-<ul><li>Recording started, paused, resumed, stopped and saved, with the file name.</li><li>Stream is live, stream ended, connection lost, reconnected.</li><li>Mic or desktop audio muted or unmuted.</li><li>Scene changes.</li><li>New YouTube chat messages while you are live, once you set that up.</li><li>A warning when you start recording with less than 5 gigabytes of disk space left.</li><li>Mic problems while you record or stream: muted when you start, no sound, very quiet, or too loud.</li><li>Lost frames while you record or stream, how many, and whether your internet or your computer is the likely cause. It also tells you when things are good again.</li><li>"OBS connected" when you open OBS, and "OBS disconnected" when you close it.</li></ul>
+<ul><li>Recording started, paused, resumed, stopped and saved, with the file name.</li><li>Stream is live, stream ended, connection lost, reconnected.</li><li>Mic or desktop audio muted or unmuted.</li><li>Scene changes.</li><li>New YouTube chat messages while you are live, once you set that up.</li><li>A warning when you start recording with less than 5 gigabytes of disk space left.</li><li>Mic problems while you record or stream: muted when you start, no sound, very quiet, or too loud.</li><li>Black video while you record or stream, and the name of your screen, window, game or camera capture if it is hidden.</li><li>Lost frames while you record or stream, how many, and whether your internet or your computer is the likely cause. It also tells you when things are good again.</li><li>"OBS connected" when you open OBS, and "OBS disconnected" when you close it.</li></ul>
 <h2>Requirements</h2>
 <ul><li>NVDA 2024.1 or newer.</li><li>OBS Studio 28 or newer. Older OBS does not have the built-in WebSocket server.</li></ul>
 <h2>Setup</h2>
@@ -58,8 +58,8 @@
 </table>
 <p>You can change any of these, or give the other commands their own keys, in NVDA menu, Preferences, Input gestures, under "OBS Studio".</p>
 <h2>Good to go check</h2>
-<p>Press G and talk into your mic. After about 5 seconds you hear "Good to go", or what is wrong: mic muted, silent, quiet or too loud, nothing showing in your scene, or low disk space.</p>
-<p>It cannot see the picture, so it cannot tell if a camera or game source is black. It also cannot test your internet before you go live. Once you are live, the lost frames warning does that.</p>
+<p>Press G and talk into your mic. After about 5 seconds you hear "Good to go", or what is wrong: mic muted, silent, quiet or too loud, a black picture, nothing showing in your scene, or low disk space.</p>
+<p>It also looks at the picture, so it tells you if the video is black. It cannot tell if the right thing is showing. It cannot test your internet before you go live. Once you are live, the lost frames warning does that.</p>
 <h2>Privacy key</h2>
 <p>Press X when someone walks in or something private comes up. It mutes every microphone OBS knows about and goes to your safe scene. Make a scene in OBS for this, such as "Be right back", and pick it in the settings below. Until you pick one, the privacy key only mutes, and it tells you your scene is still showing.</p>
 <p>Coming back needs two presses, so a panicked second press never turns your mic back on. Mics that were already muted stay muted.</p>
@@ -93,7 +93,7 @@
 <p>Private and members-only streams do not work. Twitch chat is not supported yet.</p>
 <h2>Settings</h2>
 <p>NVDA menu, Preferences, Settings, then the "OBS Studio Access" category:</p>
-<ul><li><strong>Keep OBS keys on until I press Escape</strong>: handy when you want to do several things in a row.</li><li><strong>Read the WebSocket port and password from OBS automatically</strong>: on by default. Turn it off to type the port and password yourself.</li><li><strong>Microphone that M mutes</strong> and <strong>Desktop audio that D mutes</strong>: "Automatic" uses OBS's own Mic/Aux and Desktop Audio. Open OBS before opening settings to pick from your audio sources.</li><li><strong>Safe scene for the privacy key</strong> and <strong>Privacy key also mutes desktop audio</strong>.</li><li><strong>Warn about mic problems while recording or live</strong>: on by default.</li><li><strong>Warn when the mic is silent for this many seconds</strong>: 30 by default. If you use a noise gate and get warnings when you are just not talking, make this longer.</li><li><strong>Warn about lost frames while recording or live</strong>: on by default.</li><li><strong>YouTube channel handle, or a link to your stream</strong> and <strong>Google API key for YouTube chat</strong>: see YouTube chat above.</li><li><strong>Turn on YouTube chat when I go live</strong>: on by default, once the two fields above are filled in.</li><li><strong>Only read questions, Super Chats, members and moderators</strong>: off by default.</li></ul>
+<ul><li><strong>Keep OBS keys on until I press Escape</strong>: handy when you want to do several things in a row.</li><li><strong>Read the WebSocket port and password from OBS automatically</strong>: on by default. Turn it off to type the port and password yourself.</li><li><strong>Microphone that M mutes</strong> and <strong>Desktop audio that D mutes</strong>: "Automatic" uses OBS's own Mic/Aux and Desktop Audio. Open OBS before opening settings to pick from your audio sources.</li><li><strong>Safe scene for the privacy key</strong> and <strong>Privacy key also mutes desktop audio</strong>.</li><li><strong>Warn about mic problems while recording or live</strong>: on by default.</li><li><strong>Warn when the mic is silent for this many seconds</strong>: 30 by default. If you use a noise gate and get warnings when you are just not talking, make this longer.</li><li><strong>Warn about lost frames while recording or live</strong>: on by default.</li><li><strong>Warn when the video is black while recording or live</strong>: on by default. If you only record sound, turn this off.</li><li><strong>YouTube channel handle, or a link to your stream</strong> and <strong>Google API key for YouTube chat</strong>: see YouTube chat above.</li><li><strong>Turn on YouTube chat when I go live</strong>: on by default, once the two fields above are filled in.</li><li><strong>Only read questions, Super Chats, members and moderators</strong>: off by default.</li></ul>
 <h2>Privacy</h2>
 <p>The add-on connects to OBS on your own computer (127.0.0.1). If you set up YouTube chat, it also asks YouTube for your stream and its chat, using your API key. It does not send anything anywhere else.</p>
 <h2>Building</h2>
@@ -102,7 +102,8 @@
 <pre><code>python tests/test_layer.py addon/globalPlugins/obsAccess
 python tests/test_obsclient.py addon/globalPlugins/obsAccess
 python tests/test_features.py addon/globalPlugins/obsAccess
-python tests/test_chat.py addon/globalPlugins/obsAccess</code></pre>
+python tests/test_chat.py addon/globalPlugins/obsAccess
+python tests/test_picture.py addon/globalPlugins/obsAccess</code></pre>
 <h2>Translating</h2>
 <p>Copy <code>obsAccess.pot</code> to <code>addon/locale/&lt;language&gt;/LC_MESSAGES/nvda.po</code>, translate it with a tool like Poedit, and run <code>python build.py</code>.</p>
 <h2>License</h2>

@@ -28,6 +28,7 @@ from scriptHandler import script
 from .chat import ChatReader, isImportant, parseTarget
 from .monitor import DropMonitor, MicMonitor, judgeLevel, peakFromMeters
 from .obsClient import ObsClient
+from .picture import SCREENSHOT, PictureMonitor, isBlack, judgeItems
 
 addonHandler.initTranslation()
 if "ngettext" not in globals():
@@ -62,6 +63,7 @@ config.conf.spec[CONF_SECTION] = {
 	"micCheck": "boolean(default=True)",
 	"silentSeconds": "integer(min=5, max=600, default=30)",
 	"streamAlerts": "boolean(default=True)",
+	"pictureCheck": "boolean(default=True)",
 	"privacyScene": "string(default='')",
 	"privacyDesktop": "boolean(default=False)",
 	"chatKey": "string(default='')",
@@ -85,6 +87,7 @@ _settings = {
 	"micCheck": True,
 	"silentSeconds": 30,
 	"streamAlerts": True,
+	"pictureCheck": True,
 	"privacyScene": "",
 	"privacyDesktop": False,
 	"chatKey": "",
@@ -310,6 +313,11 @@ class ObsAccessSettingsPanel(SettingsPanel):
 			wx.CheckBox(self, label=_("Warn about &lost frames while recording or live"))
 		)
 		self.streamAlertsCheck.SetValue(section["streamAlerts"])
+		self.pictureCheck = helper.addItem(
+			# Translators: checkbox in the add-on settings.
+			wx.CheckBox(self, label=_("Warn when the &video is black while recording or live"))
+		)
+		self.pictureCheck.SetValue(section["pictureCheck"])
 
 		self.chatChannelEdit = helper.addLabeledControl(
 			# Translators: label of a field in the add-on settings.
@@ -370,6 +378,7 @@ class ObsAccessSettingsPanel(SettingsPanel):
 		section["micCheck"] = self.micCheck.GetValue()
 		section["silentSeconds"] = self.silentEdit.GetValue()
 		section["streamAlerts"] = self.streamAlertsCheck.GetValue()
+		section["pictureCheck"] = self.pictureCheck.GetValue()
 		section["chatChannel"] = self.chatChannelEdit.GetValue().strip()
 		section["chatKey"] = self.chatKeyEdit.GetValue().strip()
 		section["chatAuto"] = self.chatAutoCheck.GetValue()
@@ -737,6 +746,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._nextPoll = 0.0
 		self._streamDrops = DropMonitor()
 		self._computerDrops = DropMonitor()
+		self._pictureMonitor = PictureMonitor()
+		self._pictureBusy = False
+		self._nextPicture = 0.0
 
 	def settingsChanged(self):
 		if self.client.identified:
@@ -752,6 +764,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._startMicMonitor()
 		if not (self._live or self._recording):
 			self._computerDrops.reset()
+			self._pictureMonitor.reset()
+			self._nextPicture = 0.0
 		self._updateMeters()
 
 	def _updateMeters(self):
@@ -833,6 +847,48 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if (self._live or self._recording) and _settings["streamAlerts"] and now >= self._nextPoll:
 			self._nextPoll = now + POLL_SECONDS
 			self._gather([("GetStreamStatus", None), ("GetStats", None)], self._gotFrameCounts)
+		if self._wantsPicture() and not self._pictureBusy and now >= self._nextPicture:
+			self._pictureBusy = True
+			self._lookAtPicture(self._gotPicture)
+
+	def _wantsPicture(self):
+		# The safe scene of the privacy key may be black on purpose.
+		return (self._live or self._recording) and _settings["pictureCheck"] and not self._privacy
+
+	def _lookAtPicture(self, callback):
+		"""callback gets the scene's name, its sources or None, and whether it is black or None."""
+		def gotScene(answers):
+			scene = (answers[0] or {}).get("currentProgramSceneName")
+			self._gather(
+				[("GetSceneItemList", {"sceneName": scene}), ("GetSourceScreenshot", dict(SCREENSHOT, sourceName=scene))],
+				lambda found: callback(scene, found[0] and found[0].get("sceneItems"), isBlack(found[1])),
+			)
+		self._gather([("GetCurrentProgramScene", None)], gotScene)
+
+	def _gotPicture(self, scene, items, black):
+		now = time.monotonic()
+		self._pictureBusy = False
+		if not self._wantsPicture():
+			return
+		nothing = items is not None and not judgeItems(items)[0]
+		if black is None and nothing:
+			black = True
+		result = self._pictureMonitor.update(now, black, certain=nothing)
+		self._nextPicture = now + self._pictureMonitor.nextCheck()
+		if result == "black":
+			beep(300)
+			speak(_("Warning. {problem}").format(problem=self._pictureProblem(scene, items)))
+		elif result == "back":
+			beep(700, 60)
+			speak(_("The picture is back"))
+
+	def _pictureProblem(self, scene, items):
+		showing, hidden = judgeItems(items)
+		if hidden:
+			return _("The video is black. {name} is hidden").format(name=hidden)
+		if items is not None and not showing:
+			return _("The video is black. Nothing with a picture is showing in scene {name}").format(name=scene or "")
+		return _("The video is black")
 
 	def _gotFrameCounts(self, answers):
 		stream, stats = answers
@@ -865,7 +921,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	# ----- good to go check -----
 
 	@script(
-		description=_("OBS: good to go check of mic, scene and disk space before you start"),
+		description=_("OBS: good to go check of mic, picture and disk space before you start"),
 		gesture="kb:NVDA+alt+shift+g",
 	)
 	def script_readyCheck(self, gesture):
@@ -881,21 +937,19 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		ui.message(_("Checking. Talk into your mic for a few seconds."))
 
 		def gotName(name):
-			requests = [("GetStats", None), ("GetCurrentProgramScene", None), ("GetStreamStatus", None)]
+			requests = [("GetStats", None), ("GetStreamStatus", None)]
 			if name:
 				requests.append(("GetInputMute", {"inputName": name}))
 			self._gather(requests, lambda answers: gotAnswers(name, answers))
 
 		def gotAnswers(name, answers):
-			mute = answers[3] if name else None
+			mute = answers[2] if name else None
 			if mute is not None:
 				ready["micName"] = name
 				ready["muted"] = bool(mute.get("inputMuted"))
-			scene = (answers[1] or {}).get("currentProgramSceneName")
-			self._gather(
-				[("GetSceneItemList", {"sceneName": scene})],
-				lambda items: ready.update(answers=answers, scene=scene, items=items[0]),
-			)
+			self._lookAtPicture(lambda scene, items, black: ready.update(
+				answers=answers, scene=scene, items=items, black=black
+			))
 		self._quietFindMic(gotName)
 
 	def _finishReadyCheck(self, now):
@@ -926,18 +980,21 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				fine.append(_("Mic sounds good"))
 
 		scene = ready["scene"] or ""
-		if ready["items"] is None:
+		items, black = ready["items"], ready["black"]
+		if items is None:
 			problems.append(_("Could not check the scene"))
-		else:
-			shown = sum(1 for i in ready["items"].get("sceneItems") or [] if i.get("sceneItemEnabled"))
+		if black or (items is not None and not judgeItems(items)[0]):
+			problems.append(self._pictureProblem(scene, items))
+		elif items is not None:
+			shown = sum(1 for i in items if i.get("sceneItemEnabled"))
 			if shown:
 				fine.append(ngettext(
 					"Scene {name} with {n} source showing", "Scene {name} with {n} sources showing", shown
 				).format(name=scene, n=shown))
-			else:
-				problems.append(_("Nothing is showing in scene {name}").format(name=scene))
+			if black is False:
+				fine.append(_("The picture is not black"))
 
-		stats, stream = ready["answers"][0], ready["answers"][2]
+		stats, stream = ready["answers"][0], ready["answers"][1]
 		mb = (stats or {}).get("availableDiskSpace")
 		if not isinstance(mb, (int, float)):
 			problems.append(_("Could not check disk space"))

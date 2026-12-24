@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- Black video warning: tells you when the video is black while you record or stream, and which capture source is hidden. It also tells you when the picture is back.
+- The good to go check now looks at the picture too. Before, a scene with only sound showing counted as fine.
+- New setting to turn the black video warning off.
+- Works with NVDA 2026.3.3.
+
 ## 1.4.0
 
 - YouTube live chat read aloud. It turns on by itself when you go live.

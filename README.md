@@ -11,6 +11,7 @@ An NVDA add-on that makes OBS Studio usable for blind streamers and creators. It
 - New YouTube chat messages while you are live, once you set that up.
 - A warning when you start recording with less than 5 gigabytes of disk space left.
 - Mic problems while you record or stream: muted when you start, no sound, very quiet, or too loud.
+- Black video while you record or stream, and the name of your screen, window, game or camera capture if it is hidden.
 - Lost frames while you record or stream, how many, and whether your internet or your computer is the likely cause. It also tells you when things are good again.
 - "OBS connected" when you open OBS, and "OBS disconnected" when you close it.
 
@@ -81,9 +82,9 @@ You can change any of these, or give the other commands their own keys, in NVDA 
 
 ## Good to go check
 
-Press G and talk into your mic. After about 5 seconds you hear "Good to go", or what is wrong: mic muted, silent, quiet or too loud, nothing showing in your scene, or low disk space.
+Press G and talk into your mic. After about 5 seconds you hear "Good to go", or what is wrong: mic muted, silent, quiet or too loud, a black picture, nothing showing in your scene, or low disk space.
 
-It cannot see the picture, so it cannot tell if a camera or game source is black. It also cannot test your internet before you go live. Once you are live, the lost frames warning does that.
+It also looks at the picture, so it tells you if the video is black. It cannot tell if the right thing is showing. It cannot test your internet before you go live. Once you are live, the lost frames warning does that.
 
 ## Privacy key
 
@@ -156,6 +157,7 @@ NVDA menu, Preferences, Settings, then the "OBS Studio Access" category:
 - **Warn about mic problems while recording or live**: on by default.
 - **Warn when the mic is silent for this many seconds**: 30 by default. If you use a noise gate and get warnings when you are just not talking, make this longer.
 - **Warn about lost frames while recording or live**: on by default.
+- **Warn when the video is black while recording or live**: on by default. If you only record sound, turn this off.
 - **YouTube channel handle, or a link to your stream** and **Google API key for YouTube chat**: see YouTube chat above.
 - **Turn on YouTube chat when I go live**: on by default, once the two fields above are filled in.
 - **Only read questions, Super Chats, members and moderators**: off by default.
@@ -175,6 +177,7 @@ python tests/test_layer.py addon/globalPlugins/obsAccess
 python tests/test_obsclient.py addon/globalPlugins/obsAccess
 python tests/test_features.py addon/globalPlugins/obsAccess
 python tests/test_chat.py addon/globalPlugins/obsAccess
+python tests/test_picture.py addon/globalPlugins/obsAccess
 ```
 
 ## Translating
